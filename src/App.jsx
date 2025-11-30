@@ -12,18 +12,24 @@ const App = () => {
   const options = Object.keys(currencyInfo || {});
 
   const swap = () => {
+    const prevFrom = from;
+    const prevAmount = amount;
+
     setFrom(to);
-    setTo(from);
+    setTo(prevFrom);
+
     setAmount(convertedAmount);
-    setConvertedAmount(amount);
+    setConvertedAmount(prevAmount);
   };
 
   const convert = () => {
-  if (!currencyInfo || !currencyInfo[to] || amount <= 0) return;
-  const rate = currencyInfo[to];
-  setConvertedAmount((amount * rate).toFixed(2));
-};
+    if (!currencyInfo || !currencyInfo[to] || amount <= 0) return;
 
+    const rate = currencyInfo[to];
+    const result = Number((amount * rate).toFixed(2));
+
+    setConvertedAmount(result);
+  };
 
   return (
     <div
@@ -32,7 +38,7 @@ const App = () => {
         backgroundImage: `url('https://images.pexels.com/photos/6770845/pexels-photo-6770845.jpeg')`,
       }}
     >
-      <div className="w-full max-w-md mx-auto border border-gray-300 rounded-lg p-6 backdrop-blur-sm bg-white/40 shadow-lg">
+      <div className="w-full max-w-md mx-auto border border-gray-300 rounded-lg p-6 backdrop-blur-sm bg-white/40 shadow-xl">
         <h1 className="text-2xl font-semibold text-center text-blue-700 mb-4">
           💱 Currency Converter
         </h1>
@@ -53,6 +59,7 @@ const App = () => {
               selectCurrency={from}
             />
           </div>
+
           <div className="relative w-full h-0.5 my-2">
             <button
               type="button"
@@ -62,6 +69,7 @@ const App = () => {
               Swap
             </button>
           </div>
+
           <div className="w-full mt-3 mb-5">
             <InputBox
               label="To"
@@ -72,13 +80,15 @@ const App = () => {
               amountDisable
             />
           </div>
+
           <button
             type="submit"
             className="w-full bg-blue-600 text-white font-medium px-4 py-3 rounded-lg hover:bg-blue-700 transition"
           >
             Convert
           </button>
-          {convertedAmount > 0 && (
+
+          {convertedAmount !== 0 && (
             <p className="text-center mt-4 text-lg text-gray-800 font-semibold">
               {amount} {from.toUpperCase()} = {convertedAmount}{" "}
               {to.toUpperCase()}

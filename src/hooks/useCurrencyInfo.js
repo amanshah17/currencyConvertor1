@@ -7,7 +7,7 @@ function useCurrencyInfo(currency) {
     async function getApiData() {
       try {
         const resp = await fetch(
-          `https://latest.currency-api.pages.dev/v1/currencies/usd.json`
+          `https://latest.currency-api.pages.dev/v1/currencies/${currency}.json`
         );
 
         if (!resp.ok) {
@@ -15,8 +15,7 @@ function useCurrencyInfo(currency) {
         }
 
         const val = await resp.json();
-        // The data is nested like: { usd: { inr: 83.21, eur: 0.91, ... } }
-        setData(val[currency]);
+        setData(val[currency]); // data for that currency
       } catch (err) {
         console.error("Error fetching currency data:", err);
         setData(null);
